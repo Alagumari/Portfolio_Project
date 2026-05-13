@@ -1,0 +1,82 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+{% block content %}
+<!-- ======= CONTACT ======= -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">Get In Touch</div>
+      <h2 class="section-title">Contact <span>Me</span></h2>
+      <p class="section-subtitle">Have a project in mind? Let's work together and build something amazing.</p>
+      <div class="title-line"></div>
+    </div>
+    <div class="contact-grid">
+      <!-- Info Side -->
+      <div class="contact-info-card fade-up">
+        <h3>Let's Talk</h3>
+        <p>I'm open to freelance projects, collaborations, or just a friendly chat about technology and design.</p>
+        <div class="contact-detail">
+          <div class="c-icon"><i class="fas fa-envelope"></i></div>
+          <div><div class="c-label">Email</div><div class="c-val">{{ site.email }}</div></div>
+        </div>
+        {% if site.phone %}
+        <div class="contact-detail">
+          <div class="c-icon"><i class="fas fa-phone"></i></div>
+          <div><div class="c-label">Phone</div><div class="c-val">{{ site.phone }}</div></div>
+        </div>
+        {% endif %}
+        {% if site.location %}
+        <div class="contact-detail">
+          <div class="c-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div><div class="c-label">Location</div><div class="c-val">{{ site.location }}</div></div>
+        </div>
+        {% endif %}
+        <div class="contact-socials">
+          {% if site.github %}<a href="{{ site.github }}" target="_blank" class="c-social"><i class="fab fa-github"></i></a>{% endif %}
+          {% if site.linkedin %}<a href="{{ site.linkedin }}" target="_blank" class="c-social"><i class="fab fa-linkedin-in"></i></a>{% endif %}
+          {% if site.twitter %}<a href="{{ site.twitter }}" target="_blank" class="c-social"><i class="fab fa-twitter"></i></a>{% endif %}
+          {% if site.instagram %}<a href="{{ site.instagram }}" target="_blank" class="c-social"><i class="fab fa-instagram"></i></a>{% endif %}
+        </div>
+        {% if site.map_embed_url %}
+        <div class="map-wrap" style="margin-top:28px;">{{ site.map_embed_url|safe }}</div>
+        {% endif %}
+      </div>
+
+      <!-- Form Side -->
+      <div class="contact-form-card fade-up d1">
+        <h3>Send a Message</h3>
+        <form id="contactForm" novalidate>
+          {% csrf_token %}
+          <div class="form-row">
+            <div class="f-group">
+              <label class="f-label">Full Name *</label>
+              <input type="text" class="f-input" id="contactName" name="name" placeholder="John Doe">
+              <div class="f-error" id="contactNameError"></div>
+            </div>
+            <div class="f-group">
+              <label class="f-label">Email Address *</label>
+              <input type="email" class="f-input" id="contactEmail" name="email" placeholder="john@example.com">
+              <div class="f-error" id="contactEmailError"></div>
+            </div>
+          </div>
+          <div class="f-group">
+            <label class="f-label">Subject *</label>
+            <input type="text" class="f-input" id="contactSubject" name="subject" placeholder="Project Inquiry">
+            <div class="f-error" id="contactSubjectError"></div>
+          </div>
+          <div class="f-group">
+            <label class="f-label">Message *</label>
+            <textarea class="f-input" id="contactMessage" name="message" placeholder="Tell me about your project..."></textarea>
+            <div class="f-error" id="contactMessageError"></div>
+          </div>
+          <button type="submit" class="btn-send">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+{% endblock %}

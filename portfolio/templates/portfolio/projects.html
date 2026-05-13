@@ -1,0 +1,55 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+{% block content %}
+<!-- ======= PROJECTS ======= -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">My Work</div>
+      <h2 class="section-title">Featured <span>Projects</span></h2>
+      <p class="section-subtitle">Here are some of my best projects. Each one is crafted with passion and attention to detail.</p>
+      <div class="title-line"></div>
+    </div>
+
+    
+
+    <div class="search-wrap fade-up">
+      <input type="text" id="projectSearch" placeholder="Search projects by name or technology...">
+      <i class="fas fa-search"></i>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid">
+      {% for project in projects %}
+      <div class="project-card fade-up" style="transition-delay:{{ forloop.counter0 }}00ms">
+        <div class="project-img">
+          {% if project.image %}
+            <img src="{{ project.image.url }}" alt="{{ project.title }}" loading="lazy">
+          {% else %}
+            <div class="proj-placeholder"><i class="fas fa-code"></i></div>
+          {% endif %}
+          <div class="project-overlay">
+            {% if project.github_url %}<a href="{{ project.github_url }}" target="_blank" class="overlay-btn"><i class="fab fa-github"></i></a>{% endif %}
+            {% if project.live_url %}<a href="{{ project.live_url }}" target="_blank" class="overlay-btn"><i class="fas fa-external-link-alt"></i></a>{% endif %}
+          </div>
+          <span class="proj-cat-badge">{{ project.get_category_display }}</span>
+        </div>
+        <div class="project-body">
+          <div class="project-title">{{ project.title }}</div>
+          <div class="project-desc">{{ project.description|truncatechars:100 }}</div>
+          <div class="tech-tags">
+            {% for tech in project.get_tech_list %}
+              <span class="tech-tag">{{ tech }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:60px">
+        <i class="fas fa-folder-open" style="font-size:3rem;margin-bottom:16px;display:block;opacity:0.3"></i>
+        No projects added yet. Add some from the <a href="/admin-panel/projects/add/" style="color:var(--accent)">Admin Panel</a>.
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | Portfolio</title>
+  {% load static %}
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<div class="admin-login-page">
+  <div class="admin-login-card">
+    <div style="text-align:center;margin-bottom:32px;">
+      <div style="width:64px;height:64px;background:var(--gradient-accent);border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.8rem;color:white;">
+        <i class="fas fa-shield-alt"></i>
+      </div>
+      <h2>Welcome Back</h2>
+      <p>Sign in to manage your portfolio</p>
+    </div>
+    {% if messages %}
+      {% for message in messages %}
+      <div style="background:rgba(239,68,68,0.1);color:#ef4444;border-left:4px solid #ef4444;padding:12px 16px;border-radius:8px;margin-bottom:20px;font-size:0.9rem;">
+        {{ message }}
+      </div>
+      {% endfor %}
+    {% endif %}
+    <form method="POST">
+      {% csrf_token %}
+      <div class="f-group">
+        <label class="f-label">Username</label>
+        <div style="position:relative;">
+          <input type="text" name="username" class="f-input" placeholder="Enter username" required
+                 style="padding-left:44px;">
+          <i class="fas fa-user" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);"></i>
+        </div>
+      </div>
+      <div class="f-group" style="margin-top:16px;">
+        <label class="f-label">Password</label>
+        <div style="position:relative;">
+          <input type="password" name="password" id="passwordInput" class="f-input" placeholder="Enter password" required
+                 style="padding-left:44px;padding-right:44px;">
+          <i class="fas fa-lock" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);"></i>
+          <button type="button" onclick="togglePwd()" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text-muted);">
+            <i class="fas fa-eye" id="pwdIcon"></i>
+          </button>
+        </div>
+      </div>
+      <button type="submit" class="btn-send" style="margin-top:24px;">
+        <i class="fas fa-sign-in-alt"></i> Sign In
+      </button>
+    </form>
+    <div style="text-align:center;margin-top:24px;">
+      <a href="/" style="color:var(--text-muted);font-size:0.85rem;"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+    </div>
+  </div>
+</div>
+<script>
+function togglePwd(){
+  const i=document.getElementById('passwordInput');
+  const ic=document.getElementById('pwdIcon');
+  if(i.type==='password'){i.type='text';ic.className='fas fa-eye-slash';}
+  else{i.type='password';ic.className='fas fa-eye';}
+}
+</script>
+</body>
+</html>

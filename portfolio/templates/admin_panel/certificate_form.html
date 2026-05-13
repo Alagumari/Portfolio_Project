@@ -1,0 +1,44 @@
+{% extends 'admin_panel/base_admin.html' %}
+{% block title %}{{ action }} Certificate{% endblock %}
+{% block page_title %}{{ action }} Certificate{% endblock %}
+{% block page_subtitle %}{% if action == 'Add' %}Upload a new certificate{% else %}Update certificate details{% endif %}{% endblock %}
+
+{% block admin_content %}
+<div class="admin-card" style="max-width:600px;">
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="f-group">
+      <label class="f-label">Certificate Title *</label>
+      {{ form.title }}
+    </div>
+    <div class="f-group">
+      <label class="f-label">Issuing Organization *</label>
+      {{ form.issuer }}
+    </div>
+    <div class="f-group">
+      <label class="f-label">Date Issued *</label>
+      {{ form.date }}
+      <small style="color:var(--text-muted);font-size:0.75rem;">e.g. June 2024</small>
+    </div>
+    <div class="f-group">
+      <label class="f-label">Credential URL (Optional)</label>
+      {{ form.credential_url }}
+    </div>
+    <div class="f-group">
+      <label class="f-label">Display Order</label>
+      {{ form.order }}
+    </div>
+    <div class="f-group">
+      <label class="f-label">Certificate Image *</label>
+      {% if form.instance.image %}
+        <img src="{{ form.instance.image.url }}" style="width:100%;max-height:180px;object-fit:cover;border-radius:8px;margin-bottom:10px;display:block;">
+      {% endif %}
+      {{ form.image }}
+    </div>
+    <div style="display:flex;gap:12px;margin-top:12px;">
+      <button type="submit" class="admin-btn admin-btn-primary"><i class="fas fa-save"></i> {{ action }} Certificate</button>
+      <a href="{% url 'admin_certificates' %}" class="admin-btn admin-btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

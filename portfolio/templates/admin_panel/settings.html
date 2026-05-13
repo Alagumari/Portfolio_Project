@@ -1,0 +1,91 @@
+{% extends 'admin_panel/base_admin.html' %}
+{% block title %}Settings{% endblock %}
+{% block page_title %}Site Settings{% endblock %}
+{% block page_subtitle %}Manage your portfolio information{% endblock %}
+
+{% block admin_content %}
+<div class="admin-card">
+  <div class="admin-card-title">Update Portfolio Settings</div>
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+      <div class="f-group">
+        <label class="f-label">Full Name</label>
+        {{ form.name }}
+      </div>
+      <div class="f-group">
+        <label class="f-label">Professional Title</label>
+        {{ form.title }}
+      </div>
+      <div class="f-group">
+        <label class="f-label">Email Address</label>
+        {{ form.email }}
+      </div>
+      <div class="f-group">
+        <label class="f-label">Phone Number</label>
+        {{ form.phone }}
+      </div>
+      <div class="f-group">
+        <label class="f-label">Location</label>
+        {{ form.location }}
+      </div>
+      <div class="f-group">
+        <label class="f-label">Typing Texts (comma-separated)</label>
+        {{ form.typing_texts }}
+        <small style="color:var(--text-muted);font-size:0.75rem;">e.g. Full Stack Developer, UI/UX Designer</small>
+      </div>
+    </div>
+    <div class="f-group" style="margin-top:4px;">
+      <label class="f-label">Short Bio (Hero Section)</label>
+      {{ form.bio }}
+    </div>
+    <div class="f-group">
+      <label class="f-label">About Me Text (About Section)</label>
+      {{ form.about_text }}
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+      <div class="f-group">
+        <label class="f-label">GitHub URL</label>
+        {{ form.github }}
+      </div>
+      <div class="f-group">
+        <label class="f-label">LinkedIn URL</label>
+        {{ form.linkedin }}
+      </div>
+      <div class="f-group">
+        <label class="f-label">Twitter URL</label>
+        {{ form.twitter }}
+      </div>
+      <div class="f-group">
+        <label class="f-label">Instagram URL</label>
+        {{ form.instagram }}
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+      <div class="f-group">
+        <label class="f-label">Profile Image</label>
+        {% if form.instance.profile_image %}
+          <img src="{{ form.instance.profile_image.url }}" style="width:80px;height:80px;border-radius:50%;object-fit:cover;margin-bottom:8px;display:block;">
+        {% endif %}
+        {{ form.profile_image }}
+      </div>
+      <div class="f-group">
+        <label class="f-label">Resume (PDF)</label>
+        {% if form.instance.resume %}
+          <a href="{{ form.instance.resume.url }}" target="_blank" style="color:var(--accent);font-size:0.85rem;display:block;margin-bottom:8px;"><i class="fas fa-file-pdf"></i> Current Resume</a>
+        {% endif %}
+        {{ form.resume }}
+      </div>
+    </div>
+    <div class="f-group">
+      <label class="f-label">Google Maps Embed Code</label>
+      {{ form.map_embed_url }}
+      <small style="color:var(--text-muted);font-size:0.75rem;">Paste the full iframe embed code from Google Maps</small>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:8px;">
+      <button type="submit" class="admin-btn admin-btn-primary"><i class="fas fa-save"></i> Save Settings</button>
+      <a href="{% url 'admin_dashboard' %}" class="admin-btn admin-btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

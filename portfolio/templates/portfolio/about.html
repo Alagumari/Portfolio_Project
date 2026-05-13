@@ -1,0 +1,104 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- ======= ABOUT ======= -->
+<section id="about">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">Who I Am</div>
+      <h2 class="section-title">About <span>Me</span></h2>
+      <div class="title-line"></div>
+    </div>
+    <div class="row">
+      <div class="col-half fade-up">
+        <div class="about-img-wrap">
+          <div class="about-deco"></div>
+          <div class="about-img-box">
+            {% if site.profile_image %}
+              <img src="{{ site.profile_image.url }}" alt="{{ site.name }}">
+            {% else %}
+              <div class="about-img-placeholder"><i class="fas fa-user-tie"></i></div>
+            {% endif %}
+          </div>
+          <div class="about-exp-badge"><div class="num">1+</div><div class="lbl">Years of Experience</div></div>
+        </div>
+      </div>
+      <div class="col-half fade-up d1">
+        <div class="about-text-content">
+          <h3>{{ site.title }}</h3>
+          <p>{{ site.about_text }}</p>
+          <div class="about-info">
+            <div class="about-info-item"><span class="about-info-label">📧 Email</span><span class="about-info-value">{{ site.email }}</span></div>
+            <div class="about-info-item"><span class="about-info-label">📍 Location</span><span class="about-info-value">{{ site.location|default:"India" }}</span></div>
+            <div class="about-info-item"><span class="about-info-label">📞 Phone</span><span class="about-info-value">{{ site.phone|default:"Available on request" }}</span></div>
+           
+          </div>
+
+          <!-- Tabs -->
+          <div class="about-tabs">
+            <button class="about-tab active" data-tab="tab-skills">Skills</button>
+            <button class="about-tab" data-tab="tab-education">Education</button>
+            <button class="about-tab" data-tab="tab-experience">Experience</button>
+          </div>
+
+          <!-- Skills Tab -->
+          <div class="tab-pane active" id="tab-skills">
+            {% for skill in skills %}
+            <div class="skill-item">
+              <div class="skill-header">
+                <span class="skill-name">
+                  {% if skill.icon %}<i class="{{ skill.icon }}" style="margin-right:6px;color:var(--accent)"></i>{% endif %}
+                  {{ skill.name }}
+                </span>
+                <span class="skill-pct">{{ skill.percentage }}%</span>
+              </div>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill" data-width="{{ skill.percentage }}"></div>
+              </div>
+            </div>
+            {% empty %}
+            <div style="color:var(--text-muted);text-align:center;padding:20px">No skills added yet.</div>
+            {% endfor %}
+          </div>
+
+          <!-- Education Tab -->
+          <div class="tab-pane" id="tab-education">
+            <div class="timeline">
+              {% for edu in education %}
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <span class="timeline-year">{{ edu.year }}</span>
+                <div class="timeline-title">{{ edu.degree }}</div>
+                <div class="timeline-org">{{ edu.institution }}</div>
+                {% if edu.description %}<div class="timeline-desc">{{ edu.description }}</div>{% endif %}
+              </div>
+              {% empty %}
+              <div style="color:var(--text-muted);padding:20px">No education added yet.</div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <!-- Experience Tab -->
+          <div class="tab-pane" id="tab-experience">
+            <div class="timeline">
+              {% for exp in experience %}
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <span class="timeline-year">{{ exp.start_date }} – {{ exp.end_date }}</span>
+                <div class="timeline-title">{{ exp.position }}</div>
+                <div class="timeline-org">{{ exp.company }}</div>
+                <div class="timeline-desc">{{ exp.description }}</div>
+              </div>
+              {% empty %}
+              <div style="color:var(--text-muted);padding:20px">No experience added yet.</div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+{% block content %}
+<!-- ======= CERTIFICATES ======= -->
+<section id="certificates">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">My Achievements</div>
+      <h2 class="section-title">Certificates & <span>Awards</span></h2>
+      <p class="section-subtitle">Professional certifications that validate my expertise and commitment to continuous learning.</p>
+      <div class="title-line"></div>
+    </div>
+    <div class="certs-grid">
+      {% for cert in certificates %}
+      <div class="cert-card fade-up" style="transition-delay:{{ forloop.counter0 }}00ms"
+           data-title="{{ cert.title }}" data-issuer="{{ cert.issuer }}"
+           data-img="{% if cert.image %}{{ cert.image.url }}{% endif %}"
+           data-url="{{ cert.credential_url }}">
+        <div class="cert-img">
+          {% if cert.image %}
+            <img src="{{ cert.image.url }}" alt="{{ cert.title }}" loading="lazy">
+          {% else %}
+            <div class="cert-placeholder"><i class="fas fa-certificate"></i></div>
+          {% endif %}
+        </div>
+        <div class="cert-body">
+          <div class="cert-title">{{ cert.title }}</div>
+          <div class="cert-issuer">{{ cert.issuer }}</div>
+          <div class="cert-date">{{ cert.date }}</div>
+          <div class="cert-view"><i class="fas fa-eye"></i> View Certificate</div>
+        </div>
+      </div>
+      {% empty %}
+      <div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:60px">
+        <i class="fas fa-certificate" style="font-size:3rem;margin-bottom:16px;display:block;opacity:0.3"></i>
+        No certificates added yet.
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

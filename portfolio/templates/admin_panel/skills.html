@@ -1,0 +1,50 @@
+{% extends 'admin_panel/base_admin.html' %}
+{% block title %}Skills{% endblock %}
+{% block page_title %}Skills{% endblock %}
+{% block page_subtitle %}Manage your skill set{% endblock %}
+
+{% block admin_content %}
+<div class="admin-card">
+  <div class="admin-card-title" style="display:flex;align-items:center;justify-content:space-between;">
+    All Skills ({{ skills.count }})
+    <a href="{% url 'admin_skill_add' %}" class="admin-btn admin-btn-primary"><i class="fas fa-plus"></i> Add Skill</a>
+  </div>
+  {% if skills %}
+  <table class="admin-table">
+    <thead><tr><th>Skill</th><th>Category</th><th>Proficiency</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for skill in skills %}
+      <tr>
+        <td>
+          <strong>
+            {% if skill.icon %}<i class="{{ skill.icon }}" style="color:var(--accent);margin-right:8px;"></i>{% endif %}
+            {{ skill.name }}
+          </strong>
+        </td>
+        <td><span class="badge-status badge-read">{{ skill.get_category_display }}</span></td>
+        <td style="min-width:180px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="flex:1;height:6px;background:var(--border);border-radius:50px;overflow:hidden;">
+              <div style="width:{{ skill.percentage }}%;height:100%;background:var(--gradient-accent);border-radius:50px;"></div>
+            </div>
+            <span style="font-size:0.8rem;font-weight:700;color:var(--accent);width:36px;">{{ skill.percentage }}%</span>
+          </div>
+        </td>
+        <td>
+          <div style="display:flex;gap:6px;">
+            <a href="{% url 'admin_skill_edit' skill.pk %}" class="admin-btn admin-btn-secondary" style="padding:6px 10px;font-size:0.78rem;"><i class="fas fa-edit"></i></a>
+            <a href="{% url 'admin_skill_delete' skill.pk %}" class="admin-btn admin-btn-danger" style="padding:6px 10px;font-size:0.78rem;" onclick="return confirm('Delete this skill?')"><i class="fas fa-trash"></i></a>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div style="text-align:center;padding:48px;color:var(--text-muted);">
+    <i class="fas fa-star" style="font-size:2.5rem;opacity:0.3;display:block;margin-bottom:12px;"></i>
+    No skills yet. <a href="{% url 'admin_skill_add' %}" style="color:var(--accent);">Add your first skill</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

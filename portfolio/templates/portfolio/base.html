@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>
+    {% block title %}
+      {{ site.name|default:"Portfolio" }} | Portfolio
+    {% endblock %}
+  </title>
+
+  {% load static %}
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+<!-- Loader -->
+<div id="loader-overlay">
+  <div class="loader-logo">{{ site.name|default:"Portfolio" }}</div>
+  <div class="loader-bar"></div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-wrapper">
+
+    <a href="{% url 'index' %}" class="navbar-brand">
+      {{ site.name|default:"Portfolio" }}
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="{% url 'index' %}" class="nav-link">Home</a></li>
+      <li><a href="{% url 'about' %}" class="nav-link">About</a></li>
+      <li><a href="{% url 'projects' %}" class="nav-link">Projects</a></li>
+      
+      <li><a href="{% url 'certificates' %}" class="nav-link">Certificates</a></li>
+
+      <li><a href="{% url 'contact' %}" class="nav-link">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button id="darkModeToggle"><i class="fas fa-moon"></i></button>
+      <button class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+  </div>
+</nav>
+
+<!-- PAGE CONTENT -->
+{% block content %}{% endblock %}
+
+<!-- Scroll Top -->
+<button id="scrollToTop"><i class="fas fa-arrow-up"></i></button>
+
+<!-- Certificate Modal -->
+<div class="modal-overlay" id="certModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h4 id="modalTitle">Certificate</h4>
+      <button class="modal-close" id="closeCertModal">×</button>
+    </div>
+
+    <div class="modal-body" style="text-align:center;">
+      <img id="modalImg" src="" alt="Certificate" style="border-radius:8px; max-width:100%;">
+      <div style="margin-top:16px;">
+        <a id="modalLink" href="#" target="_blank"
+           class="btn-primary-custom"
+           style="display:none;justify-content:center;text-decoration:none;">
+          <i class="fas fa-external-link-alt"></i> View Credential
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>
+      © 2026 <span class="accent-txt">{{ site.name|default:"Portfolio" }}</span>.
+      Crafted with ♥ using Django.
+    </p>
+    <p style="margin-top:8px;font-size:0.75rem;opacity:0.5;">
+      {{ site.title|default:"Full Stack Developer" }}
+    </p>
+  </div>
+</footer>
+
+<script>
+  window.TYPING_TEXTS = {{ typing_texts|default:'["Developer"]'|safe }};
+</script>
+
+<script src="{% static 'js/main.js' %}"></script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

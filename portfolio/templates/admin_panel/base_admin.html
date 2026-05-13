@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Admin Panel{% endblock %} | Portfolio</title>
+  {% load static %}
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<!-- Admin Sidebar -->
+<aside class="admin-sidebar" id="adminSidebar">
+  <div class="admin-sidebar-brand">
+    <h4>Admin Panel</h4>
+    <small>Portfolio Manager</small>
+  </div>
+  <nav class="admin-nav">
+    <a href="{% url 'admin_dashboard' %}" class="admin-nav-item {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">
+      <i class="fas fa-tachometer-alt"></i> Dashboard
+    </a>
+    <a href="{% url 'admin_settings' %}" class="admin-nav-item {% if request.resolver_match.url_name == 'admin_settings' %}active{% endif %}">
+      <i class="fas fa-cog"></i> Site Settings
+    </a>
+    <a href="{% url 'admin_projects' %}" class="admin-nav-item {% if 'project' in request.resolver_match.url_name %}active{% endif %}">
+      <i class="fas fa-project-diagram"></i> Projects
+    </a>
+    <a href="{% url 'admin_skills' %}" class="admin-nav-item {% if 'skill' in request.resolver_match.url_name %}active{% endif %}">
+      <i class="fas fa-star"></i> Skills
+    </a>
+    <a href="{% url 'admin_certificates' %}" class="admin-nav-item {% if 'certificate' in request.resolver_match.url_name %}active{% endif %}">
+      <i class="fas fa-certificate"></i> Certificates
+    </a>
+    <a href="{% url 'admin_messages' %}" class="admin-nav-item {% if 'message' in request.resolver_match.url_name %}active{% endif %}">
+      <i class="fas fa-envelope"></i> Messages
+      {% with unread=unread_count %}{% if unread %}<span style="background:var(--accent);color:white;font-size:0.7rem;padding:2px 7px;border-radius:50px;margin-left:auto;">{{ unread }}</span>{% endif %}{% endwith %}
+    </a>
+    <div style="border-top:1px solid rgba(255,255,255,0.1);margin:16px 0;"></div>
+    <a href="/" class="admin-nav-item" target="_blank">
+      <i class="fas fa-eye"></i> View Site
+    </a>
+    <a href="{% url 'admin_logout' %}" class="admin-nav-item" style="color:rgba(233,69,96,0.8);">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </a>
+  </nav>
+</aside>
+
+<!-- Admin Main -->
+<div class="admin-main">
+  <!-- Topbar -->
+  <div class="admin-topbar">
+    <div style="display:flex;align-items:center;gap:16px;">
+      <button onclick="document.getElementById('adminSidebar').classList.toggle('open')" 
+              style="background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--text-muted);display:none;" id="sidebarToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div>
+        <div style="font-size:0.95rem;font-weight:700;color:var(--text-dark);">{% block page_title %}Dashboard{% endblock %}</div>
+        <div style="font-size:0.75rem;color:var(--text-muted);">{% block page_subtitle %}Welcome back!{% endblock %}</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button id="darkModeToggle" style="width:36px;height:36px;border-radius:50%;border:2px solid var(--border);background:transparent;cursor:pointer;color:var(--text-dark);font-size:1rem;">
+        <i class="fas fa-moon"></i>
+      </button>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div style="width:36px;height:36px;border-radius:50%;background:var(--gradient-accent);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.9rem;">
+          {{ request.user.username|first|upper }}
+        </div>
+        <div style="font-size:0.85rem;font-weight:600;color:var(--text-dark);">{{ request.user.username }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Django Messages -->
+  {% if messages %}
+  <div style="padding:16px 28px 0;">
+    {% for message in messages %}
+    <div style="padding:12px 18px;border-radius:8px;margin-bottom:8px;font-size:0.9rem;font-weight:500;
+      {% if message.tags == 'success' %}background:rgba(16,185,129,0.1);color:#10b981;border-left:4px solid #10b981;
+      {% elif message.tags == 'error' %}background:rgba(239,68,68,0.1);color:#ef4444;border-left:4px solid #ef4444;
+      {% else %}background:rgba(59,130,246,0.1);color:#3b82f6;border-left:4px solid #3b82f6;{% endif %}">
+      {{ message }}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Content -->
+  <div class="admin-content">
+    {% block admin_content %}{% endblock %}
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// Dark mode
+const dm = document.getElementById('darkModeToggle');
+if(localStorage.getItem('theme')==='dark'){document.body.classList.add('dark-mode');if(dm)dm.innerHTML='<i class="fas fa-sun"></i>';}
+dm?.addEventListener('click',()=>{
+  document.body.classList.toggle('dark-mode');
+  const d=document.body.classList.contains('dark-mode');
+  localStorage.setItem('theme',d?'dark':'light');
+  dm.innerHTML=d?'<i class="fas fa-sun"></i>':'<i class="fas fa-moon"></i>';
+});
+// Mobile sidebar
+const st = document.getElementById('sidebarToggle');
+if(window.innerWidth<=768 && st) st.style.display='block';
+window.addEventListener('resize',()=>{if(st)st.style.display=window.innerWidth<=768?'block':'none';});
+</script>
+</body>
+</html>

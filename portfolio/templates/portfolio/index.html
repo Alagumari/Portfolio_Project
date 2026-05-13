@@ -1,0 +1,308 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- ======= HERO ======= -->
+<section id="hero">
+  <div class="hero-bg-shape hero-bg-shape-1"></div>
+  <div class="hero-bg-shape hero-bg-shape-2"></div>
+  <div class="container" style="display:flex;align-items:center;gap:60px;flex-wrap:wrap;min-height:calc(100vh - 70px);">
+    <div class="hero-content fade-up">
+      <div class="hero-greeting">Hello, World</div>
+      <h1 class="hero-name">I'm <span>{{ site.name }}</span></h1>
+      <div class="hero-typing-wrapper">
+        <span>I'm a </span><span class="typing-text" id="typingText"></span>
+      </div>
+      <p class="hero-bio">{{ site.bio }}</p>
+      <div class="hero-buttons">
+        {% if site.resume %}
+        <a href="{{ site.resume.url }}" class="btn-primary-custom" download>
+          <i class="fas fa-download"></i> Download Resume
+        </a>
+        {% else %}
+        <a href="/#contact" class="btn-primary-custom"><i class="fas fa-envelope"></i> Hire Me</a>
+        {% endif %}
+        <a href="/#projects" class="btn-outline-custom"><i class="fas fa-briefcase"></i> View Work</a>
+      </div>
+      <div class="hero-social">
+        
+        {% if site.github %}<a href="{{ site.github }}" target="_blank" class="social-icon"><i class="fab fa-github"></i></a>{% endif %}
+        {% if site.linkedin %}<a href="{{ site.linkedin }}" target="_blank" class="social-icon"><i class="fab fa-linkedin-in"></i></a>{% endif %}
+        {% if site.twitter %}<a href="{{ site.twitter }}" target="_blank" class="social-icon"><i class="fab fa-twitter"></i></a>{% endif %}
+        {% if site.instagram %}<a href="{{ site.instagram }}" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>{% endif %}
+      </div>
+    </div>
+    
+</section>
+
+<!-- ======= ABOUT ======= -->
+<section id="about">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">Who I Am</div>
+      <h2 class="section-title">About <span>Me</span></h2>
+      <div class="title-line"></div>
+    </div>
+    <div class="row">
+      <div class="col-half fade-up">
+        <div class="about-img-wrap">
+          <div class="about-deco"></div>
+          <div class="about-img-box">
+            {% if site.profile_image %}
+              <img src="{{ site.profile_image.url }}" alt="{{ site.name }}">
+            {% else %}
+              <div class="about-img-placeholder"><i class="fas fa-user-tie"></i></div>
+            {% endif %}
+          </div>
+          <div class="about-exp-badge"><div class="num">1+</div><div class="lbl">Years of Experience</div></div>
+        </div>
+      </div>
+      <div class="col-half fade-up d1">
+        <div class="about-text-content">
+          <h3>{{ site.title }}</h3>
+          <p>{{ site.about_text }}</p>
+          <div class="about-info">
+            <div class="about-info-item"><span class="about-info-label">📧 Email</span><span class="about-info-value">{{ site.email }}</span></div>
+            <div class="about-info-item"><span class="about-info-label">📍 Location</span><span class="about-info-value">{{ site.location|default:"India" }}</span></div>
+            <div class="about-info-item"><span class="about-info-label">📞 Phone</span><span class="about-info-value">{{ site.phone|default:"Available on request" }}</span></div>
+            
+          </div>
+
+          <!-- Tabs -->
+          <div class="about-tabs">
+            <button class="about-tab active" data-tab="tab-skills">Skills</button>
+            <button class="about-tab" data-tab="tab-education">Education</button>
+            <button class="about-tab" data-tab="tab-experience">Experience</button>
+          </div>
+
+          <!-- Skills Tab -->
+          <div class="tab-pane active" id="tab-skills">
+            {% for skill in skills %}
+            <div class="skill-item">
+              <div class="skill-header">
+                <span class="skill-name">
+                  {% if skill.icon %}<i class="{{ skill.icon }}" style="margin-right:6px;color:var(--accent)"></i>{% endif %}
+                  {{ skill.name }}
+                </span>
+                <span class="skill-pct">{{ skill.percentage }}%</span>
+              </div>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill" data-width="{{ skill.percentage }}"></div>
+              </div>
+            </div>
+            {% empty %}
+            <div style="color:var(--text-muted);text-align:center;padding:20px">No skills added yet.</div>
+            {% endfor %}
+          </div>
+
+          <!-- Education Tab -->
+          <div class="tab-pane" id="tab-education">
+            <div class="timeline">
+              {% for edu in education %}
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <span class="timeline-year">{{ edu.year }}</span>
+                <div class="timeline-title">{{ edu.degree }}</div>
+                <div class="timeline-org">{{ edu.institution }}</div>
+                {% if edu.description %}<div class="timeline-desc">{{ edu.description }}</div>{% endif %}
+              </div>
+              {% empty %}
+              <div style="color:var(--text-muted);padding:20px">No education added yet.</div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <!-- Experience Tab -->
+          <div class="tab-pane" id="tab-experience">
+            <div class="timeline">
+              {% for exp in experience %}
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <span class="timeline-year">{{ exp.start_date }} – {{ exp.end_date }}</span>
+                <div class="timeline-title">{{ exp.position }}</div>
+                <div class="timeline-org">{{ exp.company }}</div>
+                <div class="timeline-desc">{{ exp.description }}</div>
+              </div>
+              {% empty %}
+              <div style="color:var(--text-muted);padding:20px">No experience added yet.</div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= PROJECTS ======= -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">My Work</div>
+      <h2 class="section-title">Featured <span>Projects</span></h2>
+      <p class="section-subtitle">Here are some of my best projects. Each one is crafted with passion and attention to detail.</p>
+      <div class="title-line"></div>
+    </div>
+
+  
+
+    <div class="search-wrap fade-up">
+      <input type="text" id="projectSearch" placeholder="Search projects by name or technology...">
+      <i class="fas fa-search"></i>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid">
+      {% for project in projects %}
+      <div class="project-card fade-up" style="transition-delay:{{ forloop.counter0 }}00ms">
+        <div class="project-img">
+          {% if project.image %}
+            <img src="{{ project.image.url }}" alt="{{ project.title }}" loading="lazy">
+          {% else %}
+            <div class="proj-placeholder"><i class="fas fa-code"></i></div>
+          {% endif %}
+          <div class="project-overlay">
+            {% if project.github_url %}<a href="{{ project.github_url }}" target="_blank" class="overlay-btn"><i class="fab fa-github"></i></a>{% endif %}
+            {% if project.live_url %}<a href="{{ project.live_url }}" target="_blank" class="overlay-btn"><i class="fas fa-external-link-alt"></i></a>{% endif %}
+          </div>
+          <span class="proj-cat-badge">{{ project.get_category_display }}</span>
+        </div>
+        <div class="project-body">
+          <div class="project-title">{{ project.title }}</div>
+          <div class="project-desc">{{ project.description|truncatechars:100 }}</div>
+          <div class="tech-tags">
+            {% for tech in project.get_tech_list %}
+              <span class="tech-tag">{{ tech }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:60px">
+        <i class="fas fa-folder-open" style="font-size:3rem;margin-bottom:16px;display:block;opacity:0.3"></i>
+        No projects added yet. Add some from the <a href="/admin-panel/projects/add/" style="color:var(--accent)">Admin Panel</a>.
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ======= CERTIFICATES ======= -->
+<section id="certificates">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">My Achievements</div>
+      <h2 class="section-title">Certificates & <span>Awards</span></h2>
+      <p class="section-subtitle">Professional certifications that validate my expertise and commitment to continuous learning.</p>
+      <div class="title-line"></div>
+    </div>
+    <div class="certs-grid">
+      {% for cert in certificates %}
+      <div class="cert-card fade-up" style="transition-delay:{{ forloop.counter0 }}00ms"
+           data-title="{{ cert.title }}" data-issuer="{{ cert.issuer }}"
+           data-img="{% if cert.image %}{{ cert.image.url }}{% endif %}"
+           data-url="{{ cert.credential_url }}">
+        <div class="cert-img">
+          {% if cert.image %}
+            <img src="{{ cert.image.url }}" alt="{{ cert.title }}" loading="lazy">
+          {% else %}
+            <div class="cert-placeholder"><i class="fas fa-certificate"></i></div>
+          {% endif %}
+        </div>
+        <div class="cert-body">
+          <div class="cert-title">{{ cert.title }}</div>
+          <div class="cert-issuer">{{ cert.issuer }}</div>
+          <div class="cert-date">{{ cert.date }}</div>
+          <div class="cert-view"><i class="fas fa-eye"></i> View Certificate</div>
+        </div>
+      </div>
+      {% empty %}
+      <div style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:60px">
+        <i class="fas fa-certificate" style="font-size:3rem;margin-bottom:16px;display:block;opacity:0.3"></i>
+        No certificates added yet.
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ======= CONTACT ======= -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">Get In Touch</div>
+      <h2 class="section-title">Contact <span>Me</span></h2>
+      <p class="section-subtitle">Have a project in mind? Let's work together and build something amazing.</p>
+      <div class="title-line"></div>
+    </div>
+    <div class="contact-grid">
+      <!-- Info Side -->
+      <div class="contact-info-card fade-up">
+        <h3>Let's Talk</h3>
+        <p>I'm open to freelance projects, collaborations, or just a friendly chat about technology and design.</p>
+        <div class="contact-detail">
+          <div class="c-icon"><i class="fas fa-envelope"></i></div>
+          <div><div class="c-label">Email</div><div class="c-val">{{ site.email }}</div></div>
+        </div>
+        {% if site.phone %}
+        <div class="contact-detail">
+          <div class="c-icon"><i class="fas fa-phone"></i></div>
+          <div><div class="c-label">Phone</div><div class="c-val">{{ site.phone }}</div></div>
+        </div>
+        {% endif %}
+        {% if site.location %}
+        <div class="contact-detail">
+          <div class="c-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div><div class="c-label">Location</div><div class="c-val">{{ site.location }}</div></div>
+        </div>
+        {% endif %}
+        <div class="contact-socials">
+          {% if site.github %}<a href="{{ site.github }}" target="_blank" class="c-social"><i class="fab fa-github"></i></a>{% endif %}
+          {% if site.linkedin %}<a href="{{ site.linkedin }}" target="_blank" class="c-social"><i class="fab fa-linkedin-in"></i></a>{% endif %}
+          {% if site.twitter %}<a href="{{ site.twitter }}" target="_blank" class="c-social"><i class="fab fa-twitter"></i></a>{% endif %}
+          {% if site.instagram %}<a href="{{ site.instagram }}" target="_blank" class="c-social"><i class="fab fa-instagram"></i></a>{% endif %}
+        </div>
+        {% if site.map_embed_url %}
+        <div class="map-wrap" style="margin-top:28px;">{{ site.map_embed_url|safe }}</div>
+        {% endif %}
+      </div>
+
+      <!-- Form Side -->
+      <div class="contact-form-card fade-up d1">
+        <h3>Send a Message</h3>
+        <form id="contactForm" novalidate>
+          {% csrf_token %}
+          <div class="form-row">
+            <div class="f-group">
+              <label class="f-label">Full Name *</label>
+              <input type="text" class="f-input" id="contactName" name="name" placeholder="John Doe">
+              <div class="f-error" id="contactNameError"></div>
+            </div>
+            <div class="f-group">
+              <label class="f-label">Email Address *</label>
+              <input type="email" class="f-input" id="contactEmail" name="email" placeholder="john@example.com">
+              <div class="f-error" id="contactEmailError"></div>
+            </div>
+          </div>
+          <div class="f-group">
+            <label class="f-label">Subject *</label>
+            <input type="text" class="f-input" id="contactSubject" name="subject" placeholder="Project Inquiry">
+            <div class="f-error" id="contactSubjectError"></div>
+          </div>
+          <div class="f-group">
+            <label class="f-label">Message *</label>
+            <textarea class="f-input" id="contactMessage" name="message" placeholder="Tell me about your project..."></textarea>
+            <div class="f-error" id="contactMessageError"></div>
+          </div>
+          <button type="submit" class="btn-send">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
